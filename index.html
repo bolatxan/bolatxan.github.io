@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bolatkhan A. — Web Developer &amp; AI Automation Specialist</title>
+  <style>
+    :root {
+      --bg: #080D1A;
+      --bg-elev: #0F172A;
+      --card: rgba(17, 25, 48, 0.88);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(99, 102, 241, 0.45);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --indigo: #6366F1;
+      --cyan: #22D3EE;
+      --emerald: #10B981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 15% -5%, rgba(99, 102, 241, 0.22), transparent),
+        radial-gradient(ellipse 65% 45% at 88% 8%, rgba(34, 211, 238, 0.14), transparent);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 36px 56px;
+    }
+
+    /* Nav */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      margin-bottom: 36px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--border-glow);
+      background: rgba(99, 102, 241, 0.12);
+    }
+
+    .nav-pill.primary {
+      background: linear-gradient(135deg, var(--indigo), #4F46E5);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6EE7B7;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    h1 {
+      font-size: 46px;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .gradient {
+      background: linear-gradient(95deg, #FFFFFF 15%, #A5B4FC 55%, #22D3EE 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    .services-box {
+      background: var(--card);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .services-box h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+    }
+
+    .srv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: rgba(8, 13, 26, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13.5px;
+    }
+
+    .srv-row span { color: #E2E8F0; font-weight: 600; }
+    .srv-row em { font-style: normal; color: #94A3B8; font-size: 12px; }
+
+    /* Section Title */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* 3-Card Project Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.45);
+    }
+
+    .thumb-wrap {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: #0B1222;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .card-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+    }
+
+    .card-body h3 {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card-body p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      color: #C7D2FE;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: #E2E8F0;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .btn.live {
+      background: linear-gradient(135deg, var(--indigo), #4F46E5);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    @media (max-width: 1050px) {
+      .hero, .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <div class="brand">
+        <div class="brand-badge">BA</div>
+        <span>Bolatkhan A. &mdash; Web &amp; AI Automation</span>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-pill" href="https://github.com/bolatxan" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-pill" href="https://www.upwork.com/freelancers/~014faad53e117cce9e" target="_blank" rel="noopener">Upwork</a>
+        <a class="nav-pill primary" href="https://www.fiverr.com/khanakhmetov" target="_blank" rel="noopener">Fiverr</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>Available for Freelance Projects &bull; Astana, Kazakhstan</span>
+        </div>
+        <h1>
+          Clean <span class="gradient">Web Interfaces</span> &amp; Practical <span class="gradient">Python / AI Automation</span>
+        </h1>
+        <p class="hero-desc">
+          I build fast, responsive SaaS landing pages, Telegram lead-qualification bots powered by LLM APIs, and automated Python web scraping pipelines with clean CSV, Excel, and CRM integrations.
+        </p>
+        <div class="hero-meta">
+          <span class="meta-chip">HTML5 / CSS3 / JS / React</span>
+          <span class="meta-chip">Python / FastAPI / aiogram</span>
+          <span class="meta-chip">OpenAI &amp; LLM JSON APIs</span>
+          <span class="meta-chip">Web Scraping &amp; Webhooks</span>
+        </div>
+      </div>
+
+      <aside class="services-box">
+        <h2>Core Services</h2>
+        <div class="srv-row">
+          <span>B2B &amp; SaaS Landing Pages</span>
+          <em>Responsive + UI/UX</em>
+        </div>
+        <div class="srv-row">
+          <span>AI Telegram &amp; CRM Bots</span>
+          <em>Python + LLM + Webhooks</em>
+        </div>
+        <div class="srv-row">
+          <span>Web Scraping &amp; Price Monitors</span>
+          <em>CSV / Excel / Sheets</em>
+        </div>
+      </aside>
+    </section>
+
+    <div class="section-head">
+      <h2>Selected Live Demos &amp; Source Code</h2>
+      <span>Interactive previews &amp; production-structured templates</span>
+    </div>
+
+    <main class="projects-grid">
+      <!-- Project 1 -->
+      <article class="project-card">
+        <div class="thumb-wrap">
+          <img src="portfolio_1_saas_landing.png" alt="VeloOps B2B SaaS Landing Page" />
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Web Development &amp; UI/UX</span>
+          <h3>VeloOps &mdash; B2B SaaS Landing Page</h3>
+          <p>Responsive B2B SaaS landing page featuring an interactive KPI dashboard preview, custom SVG trend charts, Monthly/Annual pricing toggle, and live ROI calculator.</p>
+          <div class="tech-list">
+            <span class="tech-chip">HTML5</span>
+            <span class="tech-chip">CSS3</span>
+            <span class="tech-chip">JavaScript</span>
+            <span class="tech-chip">SVG Charts</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn live" href="veloops.html">Live Demo</a>
+            <a class="btn" href="https://github.com/bolatxan/bolatxan.github.io/blob/main/veloops.html" target="_blank" rel="noopener">View Code</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-card">
+        <div class="thumb-wrap">
+          <img src="portfolio_2_ai_telegram_bot.png" alt="LeadFlow AI Telegram Bot & CRM Pipeline" />
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Python &amp; AI Automation</span>
+          <h3>LeadFlow AI &mdash; Telegram &amp; CRM Bot</h3>
+          <p>Async Python Telegram bot that qualifies inbound leads 24/7 via OpenAI JSON mode, scores inquiries, syncs records to CRM/Google Sheets webhooks, and alerts admins.</p>
+          <div class="tech-list">
+            <span class="tech-chip">Python</span>
+            <span class="tech-chip">aiogram</span>
+            <span class="tech-chip">LLM JSON</span>
+            <span class="tech-chip">Webhooks</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn live" href="leadflow-showcase.html">Live Showcase</a>
+            <a class="btn" href="https://github.com/bolatxan/bolatxan.github.io/blob/main/leadflow_bot.py" target="_blank" rel="noopener">Python Code</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project-card">
+        <div class="thumb-wrap">
+          <img src="portfolio_3_price_scraper_dashboard.png" alt="PricePulse Web Scraping & Price Monitor" />
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Web Scraping &amp; Data ETL</span>
+          <h3>PricePulse &mdash; Competitor Price Monitor</h3>
+          <p>Automated Python scraping pipeline with polite rate limiting, retry backoff, SKU deduplication, percentage delta detection, and structured CSV/JSON export.</p>
+          <div class="tech-list">
+            <span class="tech-chip">Python</span>
+            <span class="tech-chip">Web Scraping</span>
+            <span class="tech-chip">Price Delta</span>
+            <span class="tech-chip">CSV / JSON</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn live" href="pricepulse-showcase.html">Live Showcase</a>
+            <a class="btn" href="https://github.com/bolatxan/bolatxan.github.io/blob/main/pricepulse_scraper.py" target="_blank" rel="noopener">Python Code</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <span>&copy; 2026 Bolatkhan A. &bull; Astana, Kazakhstan</span>
+      <div class="footer-links">
+        <a href="https://github.com/bolatxan/bolatxan.github.io" target="_blank" rel="noopener">Repository</a>
+        <a href="https://www.upwork.com/freelancers/~014faad53e117cce9e" target="_blank" rel="noopener">Upwork Profile</a>
+        <a href="https://www.fiverr.com/khanakhmetov" target="_blank" rel="noopener">Fiverr Profile</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

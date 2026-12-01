@@ -1,0 +1,533 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PricePulse — E-Commerce Price &amp; Catalog Monitor</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1600px;
+      height: 1200px;
+      overflow: auto; min-width: 1600px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .frame {
+      width: 1600px;
+      height: 1200px;
+      padding: 32px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Header */
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+
+    .brand-group h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-group p { font-size: 13px; color: var(--muted); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .schedule-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid #A7F3D0;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .btn-export {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-export.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    /* 4 KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .pill-green {
+      background: var(--green-soft);
+      color: var(--green);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill-blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pill-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Main Content: Table + Side Trend Chart Panel */
+    .main-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.55fr 0.72fr;
+      gap: 22px;
+      min-height: 0;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .panel-head h2 { font-size: 17px; font-weight: 700; }
+    .panel-head span { font-size: 13px; color: var(--muted); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      flex: 1;
+    }
+
+    th {
+      text-align: left;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      background: #F8FAFC;
+    }
+
+    td {
+      padding: 13px 12px;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 13.5px;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .sku-name { font-weight: 700; color: var(--text); display: block; }
+    .sku-code { font-size: 12px; color: var(--muted); }
+
+    .price-now { font-weight: 700; font-size: 14px; }
+    .price-prev { color: var(--muted); text-decoration: line-through; font-size: 13px; }
+
+    .delta-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .delta-down { background: var(--green-soft); color: var(--green); }
+    .delta-up { background: var(--red-soft); color: var(--red); }
+    .delta-flat { background: #F1F5F9; color: var(--muted); }
+
+    .stock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .in-stock { background: var(--green-soft); color: var(--green); }
+    .low-stock { background: var(--amber-soft); color: var(--amber); }
+    .out-stock { background: var(--red-soft); color: var(--red); }
+
+    /* Side Panel: Price Trend Chart & Scrape Run Summary */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .chart-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .vendor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 8px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .vendor-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 16px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13.5px;
+    }
+
+    .vendor-row strong { font-weight: 700; }
+    .vendor-row span { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand-group">
+        <div class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2">
+            <path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/>
+          </svg>
+        </div>
+        <div>
+          <h1>PricePulse &mdash; E-Commerce Price &amp; Catalog Monitor</h1>
+          <p>Automated Python Scraper &bull; Competitor Price-Delta Tracking &bull; Multi-Format Data Export</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="schedule-pill"><span class="dot"></span>Runs every 6h &bull; 0 errors</span>
+        <span class="btn-export">Export CSV</span>
+        <span class="btn-export">Export Excel</span>
+        <span class="btn-export primary">Google Sheets Sync</span>
+      </div>
+    </header>
+
+    <!-- 4 KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>Tracked SKUs</span>
+          <span class="pill-blue">4 Vendors</span>
+        </div>
+        <div class="kpi-value">1,248</div>
+        <div class="kpi-sub">Deduplicated across 48 category pages</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>Price Drops Detected</span>
+          <span class="pill-green">Last 24h</span>
+        </div>
+        <div class="kpi-value">37</div>
+        <div class="kpi-sub">Avg competitor reduction: -8.4%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>Out-of-Stock Alerts</span>
+          <span class="pill-amber">Actionable</span>
+        </div>
+        <div class="kpi-value">14</div>
+        <div class="kpi-sub">Competitor stock-outs flagged via Telegram</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>Scrape Success Rate</span>
+          <span class="pill-green">Healthy</span>
+        </div>
+        <div class="kpi-value">99.8%</div>
+        <div class="kpi-sub">Avg run duration: 42 sec (polite delay)</div>
+      </div>
+    </section>
+
+    <!-- Main Content: Comparison Table + Trend Panel -->
+    <div class="main-grid">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Competitor Price &amp; Stock Comparison</h2>
+          <span>Snapshot: Today 06:00 UTC &bull; Auto-normalized USD</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Product / SKU</th>
+              <th>Competitor</th>
+              <th>Prev Price</th>
+              <th>Current</th>
+              <th>Delta</th>
+              <th>7d Trend</th>
+              <th>Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="sku-name">Sony WH-1000XM5 ANC</span><span class="sku-code">SKU-4012 &bull; Audio</span></td>
+              <td>TechMart</td>
+              <td class="price-prev">$379.00</td>
+              <td class="price-now">$328.00</td>
+              <td><span class="delta-badge delta-down">-13.5%</span></td>
+              <td><svg width="76" height="24" viewBox="0 0 76 24"><polyline fill="none" stroke="#059669" stroke-width="2" points="2,6 18,6 34,8 50,18 74,19"/></svg></td>
+              <td><span class="stock-pill in-stock">In Stock</span></td>
+            </tr>
+            <tr>
+              <td><span class="sku-name">Keychron Q1 Pro Wireless</span><span class="sku-code">SKU-4088 &bull; Peripherals</span></td>
+              <td>GearHub</td>
+              <td class="price-prev">$199.00</td>
+              <td class="price-now">$189.00</td>
+              <td><span class="delta-badge delta-down">-5.0%</span></td>
+              <td><svg width="76" height="24" viewBox="0 0 76 24"><polyline fill="none" stroke="#059669" stroke-width="2" points="2,8 20,8 40,12 58,15 74,16"/></svg></td>
+              <td><span class="stock-pill in-stock">In Stock</span></td>
+            </tr>
+            <tr>
+              <td><span class="sku-name">Dell UltraSharp 27&quot; 4K</span><span class="sku-code">SKU-4105 &bull; Displays</span></td>
+              <td>ApexStore</td>
+              <td class="price-prev">$529.00</td>
+              <td class="price-now">$549.00</td>
+              <td><span class="delta-badge delta-up">+3.8%</span></td>
+              <td><svg width="76" height="24" viewBox="0 0 76 24"><polyline fill="none" stroke="#DC2626" stroke-width="2" points="2,17 22,16 42,14 58,9 74,6"/></svg></td>
+              <td><span class="stock-pill out-stock">Out of Stock</span></td>
+            </tr>
+            <tr>
+              <td><span class="sku-name">Logitech MX Master 3S</span><span class="sku-code">SKU-4140 &bull; Peripherals</span></td>
+              <td>TechMart</td>
+              <td class="price-prev">$99.00</td>
+              <td class="price-now">$84.00</td>
+              <td><span class="delta-badge delta-down">-15.2%</span></td>
+              <td><svg width="76" height="24" viewBox="0 0 76 24"><polyline fill="none" stroke="#059669" stroke-width="2" points="2,5 18,5 36,10 55,19 74,20"/></svg></td>
+              <td><span class="stock-pill in-stock">In Stock</span></td>
+            </tr>
+            <tr>
+              <td><span class="sku-name">Samsung 990 Pro 2TB NVMe</span><span class="sku-code">SKU-4209 &bull; Storage</span></td>
+              <td>ByteZone</td>
+              <td class="price-prev">$179.00</td>
+              <td class="price-now">$164.00</td>
+              <td><span class="delta-badge delta-down">-8.4%</span></td>
+              <td><svg width="76" height="24" viewBox="0 0 76 24"><polyline fill="none" stroke="#059669" stroke-width="2" points="2,6 24,9 44,13 60,17 74,18"/></svg></td>
+              <td><span class="stock-pill low-stock">Low (4 left)</span></td>
+            </tr>
+            <tr>
+              <td><span class="sku-name">Apple Magic Trackpad USB-C</span><span class="sku-code">SKU-4251 &bull; Accessories</span></td>
+              <td>ApexStore</td>
+              <td class="price-prev">$129.00</td>
+              <td class="price-now">$129.00</td>
+              <td><span class="delta-badge delta-flat">0.0%</span></td>
+              <td><svg width="76" height="24" viewBox="0 0 76 24"><polyline fill="none" stroke="#64748B" stroke-width="2" points="2,12 24,12 48,12 74,12"/></svg></td>
+              <td><span class="stock-pill in-stock">In Stock</span></td>
+            </tr>
+            <tr>
+              <td><span class="sku-name">Anker 737 Power Bank 140W</span><span class="sku-code">SKU-4318 &bull; Power</span></td>
+              <td>GearHub</td>
+              <td class="price-prev">$149.00</td>
+              <td class="price-now">$119.00</td>
+              <td><span class="delta-badge delta-down">-20.1%</span></td>
+              <td><svg width="76" height="24" viewBox="0 0 76 24"><polyline fill="none" stroke="#059669" stroke-width="2" points="2,4 20,7 40,12 58,19 74,21"/></svg></td>
+              <td><span class="stock-pill in-stock">In Stock</span></td>
+            </tr>
+            <tr>
+              <td><span class="sku-name">BenQ ScreenBar Halo</span><span class="sku-code">SKU-4390 &bull; Workspace</span></td>
+              <td>ByteZone</td>
+              <td class="price-prev">$169.00</td>
+              <td class="price-now">$175.00</td>
+              <td><span class="delta-badge delta-up">+3.6%</span></td>
+              <td><svg width="76" height="24" viewBox="0 0 76 24"><polyline fill="none" stroke="#DC2626" stroke-width="2" points="2,16 25,15 48,11 74,7"/></svg></td>
+              <td><span class="stock-pill low-stock">Low (2 left)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Side Trend Chart & Pipeline Sources -->
+      <aside class="panel side-stack">
+        <div>
+          <div class="panel-head">
+            <h2>14-Day Category Price Index</h2>
+            <span>Electronics</span>
+          </div>
+          <div class="chart-box">
+            <svg viewBox="0 0 420 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="blueFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2563EB" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#2563EB" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <g stroke="#E2E8F0" stroke-width="1">
+                <line x1="35" y1="25" x2="405" y2="25"/>
+                <line x1="35" y1="75" x2="405" y2="75"/>
+                <line x1="35" y1="125" x2="405" y2="125"/>
+                <line x1="35" y1="175" x2="405" y2="175"/>
+              </g>
+              <g fill="#94A3B8" font-size="11" font-family="system-ui, sans-serif">
+                <text x="4" y="29">105</text>
+                <text x="4" y="79">100</text>
+                <text x="10" y="129">95</text>
+                <text x="10" y="179">90</text>
+                <text x="35" y="202">D1</text>
+                <text x="125" y="202">D4</text>
+                <text x="215" y="202">D8</text>
+                <text x="305" y="202">D11</text>
+                <text x="382" y="202">D14</text>
+              </g>
+              <!-- Market average dashed -->
+              <path d="M 35 72 L 125 76 L 215 80 L 305 78 L 405 84" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
+              <!-- Tracked lowest competitor index -->
+              <path d="M 35 68 C 90 74, 130 98, 190 105 C 250 112, 310 138, 405 154 L 405 175 L 35 175 Z" fill="url(#blueFill)"/>
+              <path d="M 35 68 C 90 74, 130 98, 190 105 C 250 112, 310 138, 405 154" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="405" cy="154" r="5" fill="#2563EB" stroke="#fff" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;">
+          <div class="panel-head" style="margin-bottom:12px;">
+            <h2>Scraper Sources &amp; Health</h2>
+            <span>4 Active</span>
+          </div>
+          <div class="vendor-list">
+            <div class="vendor-row">
+              <div><strong>TechMart</strong><br/><span>412 SKUs &bull; JSON API + HTML</span></div>
+              <span class="pill-green">100% OK</span>
+            </div>
+            <div class="vendor-row">
+              <div><strong>GearHub</strong><br/><span>328 SKUs &bull; Paginated Catalog</span></div>
+              <span class="pill-green">100% OK</span>
+            </div>
+            <div class="vendor-row">
+              <div><strong>ApexStore</strong><br/><span>290 SKUs &bull; Headless Render</span></div>
+              <span class="pill-green">99.6% OK</span>
+            </div>
+            <div class="vendor-row">
+              <div><strong>ByteZone</strong><br/><span>218 SKUs &bull; Sitemap + Schema</span></div>
+              <span class="pill-green">99.8% OK</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>

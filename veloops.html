@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloOps — Automated Operations &amp; Revenue Analytics</title>
+  <style>
+    :root {
+      --bg: #0B1020;
+      --bg-elev: #111830;
+      --bg-card: rgba(19, 27, 52, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-bright: rgba(99, 102, 241, 0.45);
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --indigo: #6366F1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --cyan: #22D3EE;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99, 102, 241, 0.25), transparent),
+        radial-gradient(ellipse 60% 45% at 85% 10%, rgba(34, 211, 238, 0.16), transparent);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Above-the-fold composition tuned cleanly for 1600x1200 */
+    .above-fold {
+      min-height: 1180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 26px;
+      padding-bottom: 34px;
+    }
+
+    /* Nav */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 22px;
+      background: rgba(17, 24, 48, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 16px;
+      font-size: 14px;
+    }
+
+    .btn-ghost:hover { color: var(--text); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo), #4F46E5);
+      color: #fff;
+      padding: 10px 20px;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-lg {
+      padding: 14px 26px;
+      font-size: 15px;
+      border-radius: 12px;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border-color: var(--border);
+      padding: 14px 24px;
+      font-size: 15px;
+      border-radius: 12px;
+    }
+
+    /* Hero Grid */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.02fr 1.15fr;
+      gap: 48px;
+      align-items: center;
+      margin: 34px 0 36px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #C7D2FE;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    h1 {
+      font-size: 52px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(95deg, #FFFFFF 15%, #A5B4FC 55%, #22D3EE 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 530px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .trust-stat strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .trust-stat span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Dashboard Preview Card */
+    .dash-card {
+      background: linear-gradient(180deg, rgba(20, 29, 56, 0.95), rgba(14, 20, 40, 0.98));
+      border: 1px solid var(--border-bright);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 28px 64px rgba(2, 6, 23, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    }
+
+    .dash-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .window-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.3);
+    }
+
+    .window-dots span:first-child { background: #F43F5E; }
+    .window-dots span:nth-child(2) { background: #F59E0B; }
+    .window-dots span:nth-child(3) { background: #10B981; }
+
+    .dash-badge-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: #6EE7B7;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .sync-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      color: #67E8F9;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-box {
+      background: rgba(11, 16, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-val-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kpi-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-delta {
+      font-size: 12px;
+      font-weight: 600;
+      color: #34D399;
+      background: var(--emerald-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .chart-panel {
+      background: rgba(11, 16, 32, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px 12px;
+      margin-bottom: 16px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .chart-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #E2E8F0;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .workflow-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .wf-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.24);
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .wf-chip span { color: #E2E8F0; font-weight: 500; }
+    .wf-chip em { font-style: normal; color: #22D3EE; font-weight: 600; }
+
+    /* Bottom 3-card Feature Bento Row */
+    .bento-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bento-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 4px;
+    }
+
+    .bento-icon.indigo { background: var(--indigo-soft); color: #818CF8; border: 1px solid rgba(99, 102, 241, 0.3); }
+    .bento-icon.cyan { background: var(--cyan-soft); color: #22D3EE; border: 1px solid rgba(34, 211, 238, 0.3); }
+    .bento-icon.emerald { background: var(--emerald-soft); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+    .bento-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .bento-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Below-the-fold Pricing & ROI Calculator */
+    .below-fold {
+      padding: 72px 0 96px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .billing-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px;
+    }
+
+    .price-card.featured {
+      border-color: var(--indigo);
+      box-shadow: 0 20px 50px rgba(99, 102, 241, 0.2);
+    }
+
+    .price-amt {
+      font-size: 40px;
+      font-weight: 800;
+      margin: 14px 0 6px;
+    }
+
+    .price-amt span { font-size: 15px; color: var(--text-muted); font-weight: 500; }
+
+    .price-list {
+      list-style: none;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #CBD5E1;
+      font-size: 14px;
+    }
+
+    .roi-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-bright);
+      border-radius: 20px;
+      padding: 32px 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .roi-controls label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .roi-controls input[type="range"] {
+      width: 100%;
+      margin-bottom: 20px;
+      accent-color: var(--cyan);
+    }
+
+    .roi-result {
+      background: rgba(11, 16, 32, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .roi-result strong {
+      display: block;
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--cyan);
+      margin: 6px 0;
+    }
+
+    @media (max-width: 1100px) {
+      .hero, .roi-box, .bento-row, .pricing-grid { grid-template-columns: 1fr; }
+      .above-fold { min-height: auto; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="above-fold">
+      <!-- Top Navigation -->
+      <header class="nav">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <span>VeloOps</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#features">Platform</a></li>
+          <li><a href="#features">Automations</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#roi">ROI Calculator</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="#pricing" class="btn btn-ghost">Live Demo</a>
+          <a href="#pricing" class="btn btn-primary">Start Free Trial</a>
+        </div>
+      </header>
+
+      <!-- Hero Section -->
+      <main class="hero">
+        <div>
+          <div class="pill">
+            <span class="pill-dot"></span>
+            <span>Automated Revenue &amp; Ops Intelligence</span>
+          </div>
+          <h1>
+            Turn scattered ops data into <span class="gradient-text">real-time revenue clarity</span>
+          </h1>
+          <p class="hero-sub">
+            Connect your CRM, billing, and support pipelines in minutes. VeloOps automates reporting, flags churn risk early, and gives founders one live command center.
+          </p>
+          <div class="hero-cta">
+            <a href="#pricing" class="btn btn-primary btn-lg">Launch Workspace &rarr;</a>
+            <a href="#roi" class="btn btn-outline">Calculate Savings</a>
+          </div>
+          <div class="hero-trust">
+            <div class="trust-stat">
+              <strong>14.2 hrs/wk</strong>
+              <span>Saved per ops team</span>
+            </div>
+            <div class="trust-stat">
+              <strong>99.95%</strong>
+              <span>Sync reliability</span>
+            </div>
+            <div class="trust-stat">
+              <strong>&lt; 10 min</strong>
+              <span>No-code setup</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right-side SaaS KPI Dashboard Preview -->
+        <div class="dash-card">
+          <div class="dash-top">
+            <div class="window-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="dash-badge-row">
+              <span class="sync-badge">CRM + Stripe Synced</span>
+              <span class="live-badge">&#9679; Live Stream</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">Net Monthly Revenue</div>
+              <div class="kpi-val-row">
+                <span class="kpi-val">$148.4k</span>
+                <span class="kpi-delta">+18.4%</span>
+              </div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Automated Workflows</div>
+              <div class="kpi-val-row">
+                <span class="kpi-val">2,840</span>
+                <span class="kpi-delta">+32.1%</span>
+              </div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Lead Response SLA</div>
+              <div class="kpi-val-row">
+                <span class="kpi-val">1.8 min</span>
+                <span class="kpi-delta">-64%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-panel">
+            <div class="chart-header">
+              <span class="chart-title">Pipeline Velocity &amp; Automated MRR (Last 8 Weeks)</span>
+              <div class="chart-legend">
+                <span><i class="legend-dot" style="background:#22D3EE"></i>Revenue</span>
+                <span><i class="legend-dot" style="background:#6366F1"></i>Ops Volume</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 600 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="cyanArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.34"/>
+                  <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.0"/>
+                </linearGradient>
+                <linearGradient id="indigoArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6366F1" stop-opacity="0.24"/>
+                  <stop offset="100%" stop-color="#6366F1" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <!-- Subtle grid lines -->
+              <g stroke="rgba(148,163,184,0.12)" stroke-width="1">
+                <line x1="20" y1="30" x2="585" y2="30" />
+                <line x1="20" y1="75" x2="585" y2="75" />
+                <line x1="20" y1="120" x2="585" y2="120" />
+                <line x1="20" y1="160" x2="585" y2="160" />
+              </g>
+              <!-- Ops Volume secondary curve -->
+              <path d="M 20 142 C 95 135, 130 118, 190 120 C 250 122, 290 95, 360 92 C 425 89, 490 66, 585 52 L 585 160 L 20 160 Z" fill="url(#indigoArea)"/>
+              <path d="M 20 142 C 95 135, 130 118, 190 120 C 250 122, 290 95, 360 92 C 425 89, 490 66, 585 52" fill="none" stroke="#818CF8" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <!-- Revenue primary curve -->
+              <path d="M 20 132 C 85 126, 135 102, 190 98 C 255 92, 300 68, 360 66 C 430 64, 495 36, 585 20 L 585 160 L 20 160 Z" fill="url(#cyanArea)"/>
+              <path d="M 20 132 C 85 126, 135 102, 190 98 C 255 92, 300 68, 360 66 C 430 64, 495 36, 585 20" fill="none" stroke="#22D3EE" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Highlight points -->
+              <circle cx="190" cy="98" r="4.5" fill="#0B1020" stroke="#22D3EE" stroke-width="2.5"/>
+              <circle cx="360" cy="66" r="4.5" fill="#0B1020" stroke="#22D3EE" stroke-width="2.5"/>
+              <circle cx="585" cy="20" r="5.5" fill="#22D3EE" stroke="#fff" stroke-width="2"/>
+              <!-- X-axis labels -->
+              <g fill="#64748B" font-size="11" font-family="system-ui, sans-serif">
+                <text x="20" y="178">W1</text>
+                <text x="115" y="178">W2</text>
+                <text x="210" y="178">W3</text>
+                <text x="305" y="178">W4</text>
+                <text x="400" y="178">W5</text>
+                <text x="495" y="178">W6</text>
+                <text x="568" y="178">Now</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="workflow-strip">
+            <div class="wf-chip">
+              <span>HubSpot &rarr; Slack</span>
+              <em>Active</em>
+            </div>
+            <div class="wf-chip">
+              <span>Stripe Churn Guard</span>
+              <em>98.4%</em>
+            </div>
+            <div class="wf-chip">
+              <span>Weekly Exec Brief</span>
+              <em>Auto</em>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom 3-Card Feature Bento Row -->
+      <section id="features" class="bento-row">
+        <div class="bento-card">
+          <div class="bento-icon indigo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              <path d="M6.5 10v7.5H14"/>
+            </svg>
+          </div>
+          <h3>Unified Data Connectors</h3>
+          <p>Sync HubSpot, Stripe, Postgres, and Google Sheets in real time with zero brittle spreadsheets or manual CSV exports.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon cyan">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+            </svg>
+          </div>
+          <h3>Smart Anomaly &amp; Churn Alerts</h3>
+          <p>Instant Slack and Telegram alerts when trial conversion dips, payment retries fail, or high-value leads wait over 5 minutes.</p>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-icon emerald">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h3>Automated Executive Reports</h3>
+          <p>Clean weekly revenue, CAC, and funnel performance digests delivered automatically to leadership every Monday morning.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- Below-the-fold Pricing & Interactive ROI Calculator -->
+    <section id="pricing" class="below-fold">
+      <div class="section-head">
+        <h2>Simple, predictable pricing</h2>
+        <p>Start free for 14 days. Scale automated workflows as your team grows.</p>
+        <div class="billing-toggle">
+          <button class="toggle-btn active" data-plan="monthly">Monthly</button>
+          <button class="toggle-btn" data-plan="annual">Annual (Save 20%)</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Starter</h3>
+          <div class="price-amt" data-monthly="$49" data-annual="$39">$49 <span>/ month</span></div>
+          <p style="color:var(--text-muted);font-size:14px;">For lean teams automating core ops.</p>
+          <ul class="price-list">
+            <li>&#10003; Up to 5 live data connectors</li>
+            <li>&#10003; 10,000 automated events/mo</li>
+            <li>&#10003; Slack &amp; Telegram alerts</li>
+          </ul>
+        </div>
+        <div class="price-card featured">
+          <h3>Growth</h3>
+          <div class="price-amt" data-monthly="$129" data-annual="$103">$129 <span>/ month</span></div>
+          <p style="color:var(--text-muted);font-size:14px;">Full revenue command center &amp; AI alerts.</p>
+          <ul class="price-list">
+            <li>&#10003; Unlimited connectors &amp; webhooks</li>
+            <li>&#10003; 100,000 automated events/mo</li>
+            <li>&#10003; AI anomaly &amp; churn detection</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <h3>Scale</h3>
+          <div class="price-amt" data-monthly="$299" data-annual="$239">$299 <span>/ month</span></div>
+          <p style="color:var(--text-muted);font-size:14px;">Custom SLAs and dedicated warehouse sync.</p>
+          <ul class="price-list">
+            <li>&#10003; Dedicated Postgres / BigQuery sync</li>
+            <li>&#10003; Unlimited events &amp; workspaces</li>
+            <li>&#10003; Priority engineering support</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="roi" class="roi-box">
+        <div class="roi-controls">
+          <h3 style="font-size:24px;margin-bottom:8px;">Estimate your monthly automation savings</h3>
+          <p style="color:var(--text-muted);font-size:14px;margin-bottom:24px;">Adjust team size and manual reporting hours to see your net time &amp; cost savings.</p>
+          <label>Team members handling reporting/ops <span id="teamVal">4</span></label>
+          <input type="range" id="teamRange" min="1" max="20" value="4" />
+          <label>Manual hours spent per person / week <span id="hoursVal">6 hrs</span></label>
+          <input type="range" id="hoursRange" min="1" max="20" value="6" />
+        </div>
+        <div class="roi-result">
+          <span style="color:var(--text-muted);font-size:14px;">Estimated Monthly Value Saved</span>
+          <strong id="roiOutput">$3,840</strong>
+          <span id="roiHours" style="color:#94A3B8;font-size:13px;">96 hours reclaimed per month</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.toggle-btn');
+    const prices = document.querySelectorAll('.price-amt');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.plan;
+        prices.forEach(el => {
+          el.innerHTML = `${el.dataset[mode]} <span>/ month</span>`;
+        });
+      });
+    });
+
+    const teamRange = document.getElementById('teamRange');
+    const hoursRange = document.getElementById('hoursRange');
+    function updateROI() {
+      const team = Number(teamRange.value);
+      const hrs = Number(hoursRange.value);
+      document.getElementById('teamVal').textContent = team;
+      document.getElementById('hoursVal').textContent = `${hrs} hrs`;
+      const monthlyHrs = team * hrs * 4;
+      const savedUsd = monthlyHrs * 40;
+      document.getElementById('roiOutput').textContent = `$${savedUsd.toLocaleString('en-US')}`;
+      document.getElementById('roiHours').textContent = `${monthlyHrs} hours reclaimed per month`;
+    }
+    teamRange.addEventListener('input', updateROI);
+    hoursRange.addEventListener('input', updateROI);
+  </script>
+</body>
+</html>

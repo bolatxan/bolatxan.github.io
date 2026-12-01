@@ -1,0 +1,607 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LeadFlow AI — Telegram Bot &amp; CRM Automation Showcase</title>
+  <style>
+    :root {
+      --bg: #0F172A;
+      --panel: #131E36;
+      --panel-inner: #0B1222;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --tg: #2AABEE;
+      --tg-dark: #1E3A5F;
+      --emerald: #10B981;
+      --indigo: #6366F1;
+      --amber: #F59E0B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1600px;
+      height: 1200px;
+      overflow: auto; min-width: 1600px;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(42, 171, 238, 0.16), transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(16, 185, 129, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .frame {
+      width: 1600px;
+      height: 1200px;
+      padding: 34px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: rgba(19, 30, 54, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .top-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--tg), var(--indigo));
+      display: grid;
+      place-items: center;
+    }
+
+    .top-title h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .top-title p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stack-pills {
+      display: flex;
+      gap: 10px;
+    }
+
+    .stack-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #E2E8F0;
+    }
+
+    .stack-pill.live {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6EE7B7;
+    }
+
+    /* Main Dual-Panel Grid */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 44% 1fr;
+      gap: 26px;
+      min-height: 0;
+    }
+
+    /* Left Panel: Telegram Chat */
+    .tg-shell {
+      background: var(--panel);
+      border: 1px solid rgba(42, 171, 238, 0.35);
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: auto; min-width: 1600px;
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
+    }
+
+    .tg-header {
+      padding: 18px 22px;
+      background: #172440;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tg-bot-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tg-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2AABEE, #229ED9);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .tg-bot-info h2 { font-size: 16px; font-weight: 700; }
+    .tg-bot-info span { font-size: 12px; color: #38BDF8; font-weight: 500; }
+
+    .tg-status {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(42, 171, 238, 0.15);
+      color: #7DD3FC;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .tg-messages {
+      flex: 1;
+      padding: 22px;
+      background: #0D1528;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      justify-content: space-between;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: #1D4ED8;
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: #182542;
+      border: 1px solid var(--border);
+      color: #E2E8F0;
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-time {
+      display: block;
+      margin-top: 6px;
+      font-size: 11px;
+      opacity: 0.65;
+      text-align: right;
+    }
+
+    .bot-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #38BDF8;
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .inline-kb {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .kb-btn {
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(42, 171, 238, 0.14);
+      border: 1px solid rgba(42, 171, 238, 0.35);
+      color: #7DD3FC;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .kb-btn.full {
+      grid-column: 1 / -1;
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6EE7B7;
+    }
+
+    .tg-input-bar {
+      padding: 14px 20px;
+      background: #172440;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Right Panel: Live Automation Pipeline & CRM Monitor */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .card-head h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .card-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Connected Workflow Nodes */
+    .pipeline-flow {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr;
+      align-items: center;
+    }
+
+    .node {
+      background: var(--panel-inner);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .node.active {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.15) inset;
+    }
+
+    .node-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #38BDF8;
+      background: rgba(42, 171, 238, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .node h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
+    .node p { font-size: 11.5px; color: var(--muted); }
+
+    .arrow {
+      text-align: center;
+      color: #38BDF8;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    /* 3 KPI Tiles */
+    .kpi-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-tile {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .kpi-tile span { font-size: 12.5px; color: var(--muted); display: block; margin-bottom: 6px; }
+    .kpi-tile strong { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-tile em {
+      display: inline-block;
+      margin-left: 8px;
+      font-style: normal;
+      font-size: 12px;
+      font-weight: 600;
+      color: #34D399;
+      background: rgba(16, 185, 129, 0.14);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Bottom Split: JSON Payload + Event Log */
+    .bottom-split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    .code-box {
+      background: #080E1C;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      overflow: auto; min-width: 1600px;
+    }
+
+    .k { color: #7DD3FC; }
+    .s { color: #6EE7B7; }
+    .n { color: #FBBF24; }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .log-item {
+      background: var(--panel-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .log-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .log-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .log-badge.ok { background: rgba(16, 185, 129, 0.15); color: #6EE7B7; }
+    .log-badge.ai { background: rgba(99, 102, 241, 0.18); color: #A5B4FC; }
+    .log-badge.tg { background: rgba(42, 171, 238, 0.16); color: #7DD3FC; }
+
+    .log-msg {
+      font-size: 13px;
+      color: #E2E8F0;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="top-title">
+        <div class="logo-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2">
+            <path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </div>
+        <div>
+          <h1>LeadFlow AI — Telegram Lead Qualification &amp; CRM Automation</h1>
+          <p>Python Async Bot &bull; Structured LLM Extraction &bull; Real-Time CRM &amp; Google Sheets Webhook Sync</p>
+        </div>
+      </div>
+      <div class="stack-pills">
+        <span class="stack-pill">Python 3.12 + aiogram</span>
+        <span class="stack-pill">OpenAI JSON Mode</span>
+        <span class="stack-pill">REST Webhooks</span>
+        <span class="stack-pill live">&#9679; 24/7 Production Ready</span>
+      </div>
+    </header>
+
+    <!-- Dual Panel Workspace -->
+    <div class="workspace">
+      <!-- Left Panel: Telegram Bot Conversation -->
+      <section class="tg-shell">
+        <div class="tg-header">
+          <div class="tg-bot-info">
+            <div class="tg-avatar">LF</div>
+            <div>
+              <h2>@LeadFlowAI_Bot</h2>
+              <span>bot &bull; responds in &lt; 1.5 sec</span>
+            </div>
+          </div>
+          <span class="tg-status">Webhook Active</span>
+        </div>
+
+        <div class="tg-messages">
+          <div class="msg msg-user">
+            Hi! We need a price monitoring scraper for 3 competitor stores with daily Google Sheets updates.
+            <span class="msg-time">10:42</span>
+          </div>
+
+          <div class="msg msg-bot">
+            <span class="bot-tag">AI Qualification Assistant</span><br/>
+            Hello! I can help scope that right away. Automated price scrapers with Google Sheets sync are one of our core workflows.<br/><br/>
+            To give you an accurate estimate: roughly how many SKUs do you track, and what budget range do you have in mind?
+            <span class="msg-time">10:42 &bull; 1.2s</span>
+          </div>
+
+          <div class="msg msg-user">
+            Around 1,500 SKUs, budget is $800–$1,200, and we want to launch next week.
+            <span class="msg-time">10:43</span>
+          </div>
+
+          <div class="msg msg-bot">
+            <span class="bot-tag">Lead Qualified &bull; Synced to CRM</span><br/>
+            Got it — 1,500 SKUs across 3 stores fits well within $800–$1,200 and a 5–7 day delivery.<br/><br/>
+            I've logged your brief and notified our lead engineer. Pick an action below to lock in your kickoff slot:
+            <div class="inline-kb">
+              <div class="kb-btn">Book 15-Min Call</div>
+              <div class="kb-btn">View Sample Sheet</div>
+              <div class="kb-btn full">&#10003; Brief Confirmed (#LF-2048)</div>
+            </div>
+            <span class="msg-time">10:43 &bull; 1.4s</span>
+          </div>
+        </div>
+
+        <div class="tg-input-bar">
+          <span>Type a message to test qualification flow...</span>
+          <span style="color:#38BDF8;font-weight:600;">/reset &nbsp; /status</span>
+        </div>
+      </section>
+
+      <!-- Right Panel: Live Automation Pipeline & CRM Sync Monitor -->
+      <section class="right-col">
+        <!-- Connected Workflow Nodes -->
+        <div class="card">
+          <div class="card-head">
+            <h3>Live Automation Pipeline</h3>
+            <span>End-to-end execution latency: 1.4s</span>
+          </div>
+          <div class="pipeline-flow">
+            <div class="node active">
+              <span class="node-num">01 INPUT</span>
+              <h4>Telegram Webhook</h4>
+              <p>Validates update &amp; user session</p>
+            </div>
+            <div class="arrow">&rarr;</div>
+            <div class="node active">
+              <span class="node-num">02 AI PARSE</span>
+              <h4>LLM JSON Extractor</h4>
+              <p>Intent, scope, budget &amp; score</p>
+            </div>
+            <div class="arrow">&rarr;</div>
+            <div class="node active">
+              <span class="node-num">03 SYNC</span>
+              <h4>CRM / Sheets API</h4>
+              <p>POST with 3x retry backoff</p>
+            </div>
+            <div class="arrow">&rarr;</div>
+            <div class="node active">
+              <span class="node-num">04 ALERT</span>
+              <h4>Admin Notify</h4>
+              <p>Instant score &amp; brief summary</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 KPI Tiles -->
+        <div class="kpi-trio">
+          <div class="kpi-tile">
+            <span>Avg Bot Response</span>
+            <strong>1.4s</strong><em>Fast</em>
+          </div>
+          <div class="kpi-tile">
+            <span>Qualification Rate</span>
+            <strong>94%</strong><em>+28%</em>
+          </div>
+          <div class="kpi-tile">
+            <span>24/7 Active Uptime</span>
+            <strong>99.9%</strong><em>0 drops</em>
+          </div>
+        </div>
+
+        <!-- Bottom Split: Structured JSON Payload + Event Log -->
+        <div class="bottom-split">
+          <div class="card" style="display:flex;flex-direction:column;">
+            <div class="card-head">
+              <h3>Structured CRM Webhook Payload</h3>
+              <span>HTTP 200 OK</span>
+            </div>
+            <pre class="code-box">{
+  <span class="k">"event"</span>: <span class="s">"lead.qualified"</span>,
+  <span class="k">"source"</span>: <span class="s">"telegram_bot"</span>,
+  <span class="k">"lead"</span>: {
+    <span class="k">"id"</span>: <span class="s">"LF-2048"</span>,
+    <span class="k">"username"</span>: <span class="s">"@alex_ops"</span>,
+    <span class="k">"intent"</span>: <span class="s">"inquiry"</span>,
+    <span class="k">"service_type"</span>: <span class="s">"Web Scraper + Sheets"</span>,
+    <span class="k">"sku_volume"</span>: <span class="n">1500</span>,
+    <span class="k">"budget_range"</span>: <span class="s">"$800-$1,200"</span>,
+    <span class="k">"timeline"</span>: <span class="s">"Next week"</span>,
+    <span class="k">"lead_score"</span>: <span class="n">92</span>,
+    <span class="k">"crm_synced"</span>: <span class="n">true</span>
+  }
+}</pre>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;">
+            <div class="card-head">
+              <h3>Real-Time Event Log</h3>
+              <span>Auto-refresh</span>
+            </div>
+            <div class="log-list">
+              <div class="log-item">
+                <div class="log-top">
+                  <span class="log-badge tg">TELEGRAM</span>
+                  <span style="color:var(--muted);">10:43:02 UTC</span>
+                </div>
+                <div class="log-msg">Received budget &amp; SKU details from @alex_ops</div>
+              </div>
+              <div class="log-item">
+                <div class="log-top">
+                  <span class="log-badge ai">LLM EXTRACT</span>
+                  <span style="color:var(--muted);">10:43:03 UTC</span>
+                </div>
+                <div class="log-msg">Parsed JSON schema &bull; Lead Score: 92/100</div>
+              </div>
+              <div class="log-item">
+                <div class="log-top">
+                  <span class="log-badge ok">CRM SYNC</span>
+                  <span style="color:var(--muted);">10:43:03 UTC</span>
+                </div>
+                <div class="log-msg">POST /webhook &rarr; 200 OK (HubSpot + Sheets)</div>
+              </div>
+              <div class="log-item">
+                <div class="log-top">
+                  <span class="log-badge ok">ADMIN ALERT</span>
+                  <span style="color:var(--muted);">10:43:04 UTC</span>
+                </div>
+                <div class="log-msg">Sent qualified lead card #LF-2048 to team chat</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
